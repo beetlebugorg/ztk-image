@@ -8,7 +8,7 @@ The owner gives the goals and the order of the work, and makes each decision tha
 
 ## The workers
 
-Small agents do most of the work, one work item each, in a sandbox with no network. A spec writer writes the item. A reviewer checks the change against the item. The coordinator does the last review, runs the tests outside the sandbox, and puts the commit on `main`. The work item gets a comment with the model and the cost of the run.
+Small agents do most of the work, one issue each, in a sandbox with no network. A spec writer writes the issue. A reviewer checks the change against the issue. The coordinator does the last review, runs the tests outside the sandbox, and puts the commit on `main`. The issue gets a comment with the model and the cost of the run.
 
 ## The gate
 
