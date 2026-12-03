@@ -5,6 +5,7 @@
 const std = @import("std");
 
 pub const core = @import("core/core.zig");
+pub const Image = @import("core/image.zig").Image;
 
 test {
     std.testing.refAllDecls(@This());
