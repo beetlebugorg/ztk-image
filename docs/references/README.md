@@ -42,3 +42,9 @@ Each format description and each paper that the code follows has an entry here: 
 - RFC 1951, "DEFLATE Compressed Data Format Specification version 1.3",
   <https://www.rfc-editor.org/rfc/rfc1951>.
 - File: `src/codec/huffman.zig`.
+
+## EXIF
+
+- "CIPA DC-008-2019, Exchangeable image file format for digital still
+  cameras: Exif Version 2.32", CIPA, and "TIFF Revision 6.0", Adobe, 1992.
+  File: `src/meta/exif.zig`.

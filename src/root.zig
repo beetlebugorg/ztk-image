@@ -18,6 +18,7 @@ pub const transform = @import("ops/transform.zig");
 pub const adjust = @import("ops/adjust.zig");
 pub const bmp = @import("formats/bmp.zig");
 pub const command = @import("pipeline/command.zig");
+pub const exif = @import("meta/exif.zig");
 
 test {
     std.testing.refAllDecls(@This());
