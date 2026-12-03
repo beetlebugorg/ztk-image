@@ -974,3 +974,78 @@ test "ico: encode refuses an empty list, other formats, and large images" {
     defer wide.deinit(gpa);
     try std.testing.expectError(error.NotSupported, encode(gpa, &.{wide}));
 }
+
+test "ico: an entry size cut at each byte of the DIB is cut short" {
+    const gpa = std.testing.allocator;
+    const dib = TestDib{
+        .width = 3,
+        .height = 2,
+        .bit_count = 4,
+        .colors_used = 2,
+        .palette = &.{ 1, 2, 3, 0, 4, 5, 6, 0 },
+        .color = &.{ 0x01, 0x00, 0, 0 },
+        .mask = &.{ 0x20, 0, 0, 0 },
+    };
+    const file = try makeFile(gpa, .icon, &.{.{ .width = 3, .height = 1, .bit_count = 4, .dib = dib }});
+    defer gpa.free(file);
+    var image = try decodeEntry(gpa, file, 0, .{});
+    defer image.deinit(gpa);
+    try expectRgba(&.{ 3, 2, 1, 255, 6, 5, 4, 255, 3, 2, 1, 0 }, image);
+    for (8..dibLen(dib)) |size| {
+        std.mem.writeInt(u32, file[14..18], @intCast(size), .little);
+        try std.testing.expectError(error.CutShort, decodeEntry(gpa, file, 0, .{}));
+    }
+}
+
+test "ico: mutated files give an image or an error" {
+    const gpa = std.testing.allocator;
+    const seeds = [_][]u8{
+        try makeFile(gpa, .icon, &.{.{ .width = 3, .height = 1, .bit_count = 4, .dib = .{
+            .width = 3,
+            .height = 2,
+            .bit_count = 4,
+            .colors_used = 2,
+            .palette = &.{ 1, 2, 3, 0, 4, 5, 6, 0 },
+            .color = &.{ 0x01, 0x00, 0, 0 },
+            .mask = &.{ 0x20, 0, 0, 0 },
+        } }}),
+        try makeFile(gpa, .cursor, &.{
+            .{ .width = 2, .height = 1, .dib = .{
+                .width = 2,
+                .height = 2,
+                .bit_count = 1,
+                .palette = &.{ 0, 0, 0, 0, 255, 255, 255, 0 },
+                .color = &.{ 0x40, 0, 0, 0 },
+                .mask = &.{ 0x80, 0, 0, 0 },
+            } },
+            .{ .width = 1, .height = 1, .dib = .{
+                .width = 1,
+                .height = 2,
+                .bit_count = 32,
+                .color = &.{ 1, 2, 3, 0 },
+                .mask = &.{ 0x80, 0, 0, 0 },
+            } },
+        }),
+    };
+    defer for (seeds) |seed| gpa.free(seed);
+    var prng = std.Random.DefaultPrng.init(0x1c0);
+    const random = prng.random();
+    var buf: [256]u8 = undefined;
+    for (seeds) |seed| {
+        for (0..5000) |_| {
+            const len = seed.len;
+            @memcpy(buf[0..len], seed);
+            const flips = random.uintLessThan(usize, 4) + 1;
+            for (0..flips) |_| buf[random.uintLessThan(usize, len)] = random.int(u8);
+            const cut = if (random.boolean()) len else random.uintLessThan(usize, len + 1);
+            if (decode(gpa, buf[0..cut], .{ .max_pixels = 1 << 20 })) |image| {
+                var img = image;
+                img.deinit(gpa);
+            } else |_| {}
+            if (decodeEntry(gpa, buf[0..cut], 1, .{ .max_pixels = 1 << 20 })) |image| {
+                var img = image;
+                img.deinit(gpa);
+            } else |_| {}
+        }
+    }
+}
