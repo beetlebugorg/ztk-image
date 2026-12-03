@@ -28,3 +28,8 @@ Each format description and each paper that the code follows has an entry here: 
 
 - "Truevision TGA File Format Specification, Version 2.0", Truevision Inc.
 - File: `src/formats/tga.zig`.
+## ICO and CUR
+
+- "Icons in Win32", John Hornick, Microsoft Developer Network, the ICO and CUR directory.
+- "BITMAPINFOHEADER structure (wingdi.h)", Microsoft Learn, the DIB header.
+- File: `src/formats/ico.zig`.
