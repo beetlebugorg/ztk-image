@@ -8,6 +8,7 @@ ztk uses it for the `image` command. Its own Tcl commands are in the namespace `
 
 The library must be good enough to build an image service on it: a program such as go-dims that resizes, crops, and converts images on request, for many requests at one time, with input from the internet. That target decides the design:
 
+- **A chain of commands, as a request of such a service has it** (`resize/400x300/crop/200x200+10+10/strip/true/format/webp/quality/80`): the plan of the library is that ordered list, so a service of the kind of go-dims or mod_dims maps its URL to a plan with almost no code. `docs/dev/design.md` has the first set of commands and the geometry form.
 - **A pipeline of operations**, not only single commands: decode, orient, crop, resize, sharpen, composite (a watermark), convert the color, strip or keep metadata, and encode, as one plan. The library runs the plan with the least work: it decodes a JPEG at a smaller scale when the plan permits, and it reads only the rows that it needs.
 - **Memory by rows or tiles**, so a very large image does not need its full size in memory, and a limit on memory and on time for each plan.
 - **Correct pixels:** resize in linear light with premultiplied alpha, filters from nearest to Lanczos, correct handling of color profiles and of wide gamut, and the EXIF orientation applied.

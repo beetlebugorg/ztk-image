@@ -44,3 +44,31 @@ Resize is the operation that a service runs most. The goal is the fastest resize
 - **Threads over bands** of rows for one large image, with no lock in the inner loop, and one plan for each thread for many small images. The caller gives the threads.
 - **No allocation in a loop.** A plan computes its memory before it runs, allocates one time from the allocator of the caller, and fails before it starts if the limit is too low.
 - **Numbers.** The benchmark has a set of real sizes (a 12 megapixel photo to a 200 pixel thumbnail, a 4K frame to 1080p, small icons up and down). It records the time, the peak memory, and the difference from a reference resize in exact arithmetic. The numbers of known tools are in the same table, as a reference only.
+
+## The pipeline as a chain of commands
+
+The pipeline must be a natural fit for an image service of the kind of go-dims and mod_dims. A request of such a service is a chain of commands with arguments, applied in order to one source image, with one output:
+
+```
+resize/400x300/crop/200x200+10+10/sharpen/0x1/strip/true/format/webp/quality/80
+```
+
+So the plan of the library is the same thing: an ordered list of commands, each with a name and its arguments as text or as typed values. A service turns its URL into a plan with almost no code, and the Tcl command of `ztk::image` takes the same list.
+
+**The first set of commands** is the set that those services have:
+
+| Group | Commands |
+|---|---|
+| Size and shape | `resize`, `thumbnail` (fill the box, then crop to it), `crop`, `rotate`, `flipflop` |
+| Adjust | `sharpen`, `brightness` (with contrast), `autolevel`, `grayscale`, `sepia`, `invert` |
+| Compose | `watermark` (an image over the image, with a place, a size, and an opacity) |
+| Output | `strip` (drop the metadata), `format`, `quality` |
+
+**Geometry** is one parser for the usual text form of a size and a place: a width and a height, a percent, the flags for "only shrink", "only grow", "fill", and "ignore the aspect ratio", an offset, and a gravity. The parser is strict: it has limits on each number, and it rejects text that it does not know.
+
+**What the library does with a plan before it runs it**
+- It checks each command and each argument, and the size of the result, against the limits. A plan that is over a limit fails before a pixel is read.
+- It joins and reorders steps when the result is the same: a crop moves before the decode of rows that are not needed, two resizes become one, a shrink picks the decode scale of the JPEG, and `strip`, `format`, and `quality` become options of the encoder.
+- It computes its memory and gives that number to the caller, so a service can refuse or queue a request.
+
+**What stays outside the library:** the fetch of the source, the cache, the signature of a URL, and the HTTP server. The library takes bytes and a plan, and gives bytes.
