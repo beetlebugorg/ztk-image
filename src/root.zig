@@ -7,6 +7,7 @@ const std = @import("std");
 pub const core = @import("core/core.zig");
 pub const Image = @import("core/image.zig").Image;
 pub const pnm = @import("formats/pnm.zig");
+pub const qoi = @import("formats/qoi.zig");
 
 test {
     std.testing.refAllDecls(@This());
