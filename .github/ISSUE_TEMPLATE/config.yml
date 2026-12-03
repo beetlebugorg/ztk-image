@@ -1,9 +1,0 @@
-# A change starts in a Discussion. A maintainer makes the issue.
-blank_issues_enabled: false
-contact_links:
-  - name: Start a Discussion
-    url: https://github.com/beetlebugorg/ztk-image/discussions
-    about: Report a bug or give an idea here. A maintainer makes an issue from it.
-  - name: Report a security problem
-    url: https://github.com/beetlebugorg/ztk-image/security/advisories/new
-    about: Report a security problem in private.

@@ -1,4 +1,4 @@
-# The checks of each push and each pull request: the format, the unit
+# The checks of each push: the format, the unit
 # tests on three systems, and the builds for other targets.
 name: CI
 on:
