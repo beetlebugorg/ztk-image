@@ -1,0 +1,25 @@
+title: ""
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [DISCUSSIONS.md](https://github.com/beetlebugorg/ztk-image/blob/main/DISCUSSIONS.md) first.
+  - type: textarea
+    id: use
+    attributes:
+      label: The use
+      description: "What you want to do with an image, and why the library cannot do it today."
+    validations:
+      required: true
+  - type: textarea
+    id: surface
+    attributes:
+      label: The surface
+      description: "The format, the operation, the option, or the command, with one example."
+    validations:
+      required: true
+  - type: textarea
+    id: keep
+    attributes:
+      label: What it must not break
+      description: "The limits for hostile input, the equal pixels on each platform, and the rule of no dependency."

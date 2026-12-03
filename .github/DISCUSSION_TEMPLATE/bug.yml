@@ -1,0 +1,41 @@
+title: ""
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [DISCUSSIONS.md](https://github.com/beetlebugorg/ztk-image/blob/main/DISCUSSIONS.md) first. Do not report a security problem here.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "The tag or the commit of ztk-image, the version of Zig, and the platform."
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: File
+      description: "The smallest image file that shows the fault, or the steps to make it. Say the format and the size."
+    validations:
+      required: true
+  - type: textarea
+    id: call
+    attributes:
+      label: Call
+      description: "The function or the command that you called, with its options."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: "What the library gave: the error, or how the pixels or the metadata are wrong."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      description: "What you expect, and which tool gives that result."
+    validations:
+      required: true

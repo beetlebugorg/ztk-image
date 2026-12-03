@@ -1,0 +1,47 @@
+# The checks of each push and each pull request: the format, the unit
+# tests on three systems, and the builds for other targets.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+env:
+  ZIG_VERSION: "0.17.0"
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      - name: Format
+        if: matrix.os == 'ubuntu-latest'
+        run: zig fmt --check build.zig src
+      - name: Unit tests, Debug
+        run: zig build test --summary all
+      - name: Unit tests, ReleaseSafe
+        run: zig build test -Doptimize=ReleaseSafe --summary all
+  cross:
+    name: Build (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [wasm32-freestanding, aarch64-linux-musl, x86_64-linux-musl, aarch64-macos, x86_64-windows, aarch64-linux-android]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      - run: zig build -Dtarget=${{ matrix.target }}

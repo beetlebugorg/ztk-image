@@ -1,0 +1,17 @@
+title: ""
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [DISCUSSIONS.md](https://github.com/beetlebugorg/ztk-image/blob/main/DISCUSSIONS.md) first. The answer can become a change of a page.
+  - type: input
+    id: read
+    attributes:
+      label: What you read first
+      description: "The README, the design page, or the reference."
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+    validations:
+      required: true

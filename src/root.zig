@@ -1,0 +1,11 @@
+//! The root of the library. It names the public parts. Each part is one
+//! file or folder of `src/`, and `docs/dev/design.md` has their layers.
+// SPDX-License-Identifier: MIT
+
+const std = @import("std");
+
+pub const core = @import("core/core.zig");
+
+test {
+    std.testing.refAllDecls(@This());
+}
