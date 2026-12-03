@@ -36,3 +36,9 @@ Each format description and each paper that the code follows has an entry here: 
 ## BMP
 
 - "Bitmap Storage" and "Bitmap Compression", Microsoft Learn, <https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-storage> and <https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-compression>. File: `src/formats/bmp.zig`.
+
+## DEFLATE
+
+- RFC 1951, "DEFLATE Compressed Data Format Specification version 1.3",
+  <https://www.rfc-editor.org/rfc/rfc1951>.
+- File: `src/codec/huffman.zig`.
