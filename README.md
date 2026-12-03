@@ -4,6 +4,18 @@ ztk-image is the image library of ztk: decoders, encoders, metadata, color conve
 
 ztk uses it for the `image` command. Its own Tcl commands are in the namespace `ztk::image`. Another program can use it alone.
 
+## The quality target
+
+The library must be good enough to build an image service on it: a program such as go-dims that resizes, crops, and converts images on request, for many requests at one time, with input from the internet. That target decides the design:
+
+- **A pipeline of operations**, not only single commands: decode, orient, crop, resize, sharpen, composite (a watermark), convert the color, strip or keep metadata, and encode, as one plan. The library runs the plan with the least work: it decodes a JPEG at a smaller scale when the plan permits, and it reads only the rows that it needs.
+- **Memory by rows or tiles**, so a very large image does not need its full size in memory, and a limit on memory and on time for each plan.
+- **Correct pixels:** resize in linear light with premultiplied alpha, filters from nearest to Lanczos, correct handling of color profiles and of wide gamut, and the EXIF orientation applied.
+- **Good encoders:** quality and size that compare well with the usual tools at the same setting, with the options of each format (progressive JPEG, chroma sampling, PNG compression levels, lossless and lossy WebP).
+- **Speed:** SIMD code paths with a scalar path that gives the same pixels, and use of several threads for one large image and for many small ones.
+- **Safety:** each input is hostile. Limits before each allocation, fuzz targets for each parser, and no crash on any file.
+- **Proof:** a benchmark and a picture comparison against known tools for each operation, kept in the repository, so a claim of quality or speed has a number.
+
 ## Scope
 
 - Read and write each modern image format. The plan and the format matrix are in the ztk issue "Images: each modern format on each platform, the whole image command, and metadata" (ztk 864).
