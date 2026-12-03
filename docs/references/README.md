@@ -8,3 +8,16 @@ Each format description and each paper that the code follows has an entry here: 
 - "Quite OK Image Format", version 1.0, Dominic Szablewski,
   <https://qoiformat.org/qoi-specification.pdf>.
 - Files: `src/formats/qoi.zig`.
+
+## ZLIB
+
+- "RFC 1950, ZLIB Compressed Data Format Specification version 3.3",
+  section 8.2 (Adler-32), <https://www.rfc-editor.org/rfc/rfc1950>.
+- File: `src/codec/adler32.zig`.
+
+## Portable Network Graphics (PNG)
+
+- "Portable Network Graphics (PNG) Specification (Third Edition)", W3C,
+  section 5.5 "Cyclic Redundancy Code algorithm",
+  <https://www.w3.org/TR/png-3/>.
+- File: `src/codec/crc32.zig`.
