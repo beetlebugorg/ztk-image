@@ -1,6 +1,6 @@
 //! The Adler-32 of RFC 1950, section 8.2: two sums modulo 65521, with the
 //! start value 1. An update adds each byte to `a`, then adds `a` to `b`.
-//! It takes the modulo after each block of at most 5552 bytes. With 5552
+//! It computes the modulo after each block of at most 5552 bytes. With 5552
 //! bytes, the sums of `u32` cannot overflow.
 // SPDX-License-Identifier: MIT
 
