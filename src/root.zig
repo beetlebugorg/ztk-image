@@ -16,6 +16,7 @@ pub const crc32 = @import("codec/crc32.zig");
 pub const adler32 = @import("codec/adler32.zig");
 pub const transform = @import("ops/transform.zig");
 pub const adjust = @import("ops/adjust.zig");
+pub const resize = @import("ops/resize.zig");
 pub const bmp = @import("formats/bmp.zig");
 pub const command = @import("pipeline/command.zig");
 pub const exif = @import("meta/exif.zig");

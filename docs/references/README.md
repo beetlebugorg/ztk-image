@@ -48,3 +48,12 @@ Each format description and each paper that the code follows has an entry here: 
 - "CIPA DC-008-2019, Exchangeable image file format for digital still
   cameras: Exif Version 2.32", CIPA, and "TIFF Revision 6.0", Adobe, 1992.
   File: `src/meta/exif.zig`.
+
+## Resize filters
+
+- Mitchell, D. P. and Netravali, A. N., "Reconstruction Filters in Computer
+  Graphics", SIGGRAPH 1988 (the cubic filters, with Catmull-Rom as B = 0,
+  C = 0.5).
+- Turkowski, K., "Filters for Common Resampling Tasks", Graphics Gems, 1990
+  (Lanczos).
+- File: `src/ops/resize.zig`.
