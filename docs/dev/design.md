@@ -7,6 +7,7 @@ This page has the parts of the library and the rules of their layers. It grows w
 | Part | Folder | What it has |
 |---|---|---|
 | Core | `src/core/` | The image type, the pixel formats, the limits, and the errors. |
+| Codec | `src/codec/` | The shared parts of the codecs: the checksums, the bit reader, the Huffman decoder, and inflate. Our own code for each. |
 | Formats | `src/formats/` | One file or folder for each format: detect, read the header, decode, encode. |
 | Metadata | `src/meta/` | EXIF, XMP, IPTC, ICC, and the text of each format, with no decode of the pixels. |
 | Color | `src/color/` | Transfer functions, profiles, and the conversion to sRGB. |
@@ -16,6 +17,7 @@ This page has the parts of the library and the rules of their layers. It grows w
 ## Layers
 
 - Core imports only the standard library.
+- Codec imports only Core. Formats and Metadata can import Codec.
 - Formats, Metadata, Color, and Operations import Core. They do not import each other, except that a format calls Metadata for its own chunks.
 - Pipeline imports all of them. Nothing imports Pipeline.
 
