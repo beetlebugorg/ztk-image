@@ -8,6 +8,7 @@ pub const core = @import("core/core.zig");
 pub const Image = @import("core/image.zig").Image;
 pub const pnm = @import("formats/pnm.zig");
 pub const qoi = @import("formats/qoi.zig");
+pub const tga = @import("formats/tga.zig");
 pub const geometry = @import("pipeline/geometry.zig");
 pub const crc32 = @import("codec/crc32.zig");
 pub const adler32 = @import("codec/adler32.zig");

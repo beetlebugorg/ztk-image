@@ -24,3 +24,7 @@ Each format description and each paper that the code follows has an entry here: 
   section 5.5 "Cyclic Redundancy Code algorithm",
   <https://www.w3.org/TR/png-3/>.
 - File: `src/codec/crc32.zig`.
+## Truevision TGA
+
+- "Truevision TGA File Format Specification, Version 2.0", Truevision Inc.
+- File: `src/formats/tga.zig`.
