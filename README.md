@@ -1,8 +1,8 @@
-# ztk::image
+# ztk-image
 
-ztk::image is the image library of ztk: decoders, encoders, metadata, color conversion, and later resize. It is written in Zig. It has no dependency on ztk and no dependency on a library of another project.
+ztk-image is the image library of ztk: decoders, encoders, metadata, color conversion, and later resize. It is written in Zig. It has no dependency on ztk and no dependency on a library of another project.
 
-ztk uses it for the `image` command. Another program can use it alone.
+ztk uses it for the `image` command. Its own Tcl commands are in the namespace `ztk::image`. Another program can use it alone.
 
 ## Scope
 
