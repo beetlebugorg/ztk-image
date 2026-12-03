@@ -715,3 +715,31 @@ test "tga: bytes after the pixel data are ignored" {
     try std.testing.expectEqualSlices(u8, &.{ 9, 8, 7, 12, 11, 10 }, image.row(0));
     try std.testing.expectEqualSlices(u8, &.{ 3, 2, 1, 6, 5, 4 }, image.row(1));
 }
+
+test "tga: mutated files give an image or an error" {
+    const gpa = std.testing.allocator;
+    const map = [_]u8{ 0, 0, 255, 0, 255, 0 };
+    const seeds = [_][]const u8{
+        &(testHeader(2, 2, 2, 24, 0x00) ++ [_]u8{ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 }),
+        &(testHeader(10, 2, 2, 24, 0x20) ++ [_]u8{ 0x81, 1, 2, 3, 0x01, 4, 5, 6, 7, 8, 9 }),
+        &(mapHeader(9, 0, 2, 24, 2, 2, 8, 0x20) ++ map ++ [_]u8{ 0x81, 1, 0x01, 0, 1 }),
+        &(mapHeader(1, 5, 2, 16, 2, 1, 8, 0x21) ++ [_]u8{ 0, 0x80, 0x1f, 0 } ++ [_]u8{ 5, 6 }),
+        &(testHeader(11, 2, 2, 16, 0x28) ++ [_]u8{ 0x83, 50, 200 }),
+    };
+    var prng = std.Random.DefaultPrng.init(0x7a6a);
+    const random = prng.random();
+    var buf: [64]u8 = undefined;
+    for (seeds) |seed| {
+        for (0..4000) |_| {
+            const len = seed.len;
+            @memcpy(buf[0..len], seed);
+            const flips = random.uintLessThan(usize, 4) + 1;
+            for (0..flips) |_| buf[random.uintLessThan(usize, len)] = random.int(u8);
+            const cut = if (random.boolean()) len else random.uintLessThan(usize, len + 1);
+            if (decode(gpa, buf[0..cut], .{ .max_pixels = 1 << 20 })) |image| {
+                var img = image;
+                img.deinit(gpa);
+            } else |_| {}
+        }
+    }
+}
