@@ -15,6 +15,7 @@ pub const crc32 = @import("codec/crc32.zig");
 pub const adler32 = @import("codec/adler32.zig");
 pub const transform = @import("ops/transform.zig");
 pub const adjust = @import("ops/adjust.zig");
+pub const bmp = @import("formats/bmp.zig");
 
 test {
     std.testing.refAllDecls(@This());

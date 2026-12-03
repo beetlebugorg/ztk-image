@@ -33,3 +33,6 @@ Each format description and each paper that the code follows has an entry here: 
 - "Icons in Win32", John Hornick, Microsoft Developer Network, the ICO and CUR directory.
 - "BITMAPINFOHEADER structure (wingdi.h)", Microsoft Learn, the DIB header.
 - File: `src/formats/ico.zig`.
+## BMP
+
+- "Bitmap Storage" and "Bitmap Compression", Microsoft Learn, <https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-storage> and <https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-compression>. File: `src/formats/bmp.zig`.
