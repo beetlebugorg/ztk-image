@@ -2,7 +2,7 @@
 
 ## Report a problem
 
-Report a security problem in private, with [a new security advisory](https://github.com/beetlebugorg/ztk-image/security/advisories/new). Do not use a Discussion, an issue, or a pull request for it. Give the version of ztk-image, the smallest file that shows the problem, and what it lets a person do.
+Report a security problem in private, with [a new security advisory](https://github.com/beetlebugorg/ztk-image/security/advisories/new). Do not use an issue or a pull request for it. Give the version of ztk-image, the smallest file that shows the problem, and what it lets a person do.
 
 The project answers in the advisory. It gives no dates.
 

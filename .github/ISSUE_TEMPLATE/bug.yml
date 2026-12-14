@@ -1,0 +1,88 @@
+# The fields of a bug of ISSUES.md. Work starts only with the approval of the owner.
+name: Bug
+description: A fault that ztk-image shows, with the facts to see it again.
+labels: [bug, needs-triage]
+body:
+# shared: start
+  - type: markdown
+    attributes:
+      value: |
+        Give one bug. Search the issues first. The owner approves each change before the work. The format is in [ISSUES.md](https://github.com/beetlebugorg/ztk-image/blob/main/ISSUES.md). Report a security problem in private, as SECURITY.md says, not here. Paste text as text, and leave out private data and secrets.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The line of the version command of ztk-image.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: The OS, its version, and the CPU, such as "Windows 11, x86_64".
+    validations:
+      required: true
+  - type: input
+    id: install
+    attributes:
+      label: Install
+      description: A release download, Homebrew, a package, or a build of a commit (give the commit).
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Input
+      description: The smallest input that shows the fault. It runs as it is, with no file of yours.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      description: The exact command line, with its flags.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      description: The result that you expect, as text.
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: Got
+      description: The output and the error message, as text.
+    validations:
+      required: true
+  - type: input
+    id: often
+    attributes:
+      label: How often
+      description: Each time, or how many runs of how many.
+    validations:
+      required: true
+# shared: end
+  - type: textarea
+    id: file
+    attributes:
+      label: File
+      description: "The smallest image file that shows the fault, or the steps to make it. Say the format and the size."
+    validations:
+      required: true
+  - type: textarea
+    id: call
+    attributes:
+      label: Call
+      description: "The function or the command that you called, with its options."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: "What the library gave: the error, or how the pixels or the metadata are wrong."
+    validations:
+      required: true

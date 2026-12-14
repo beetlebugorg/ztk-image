@@ -1,0 +1,48 @@
+# The fields of an idea of ISSUES.md. Work starts only with the approval of the owner.
+name: Idea
+description: A change or a new feature, with the facts for the decision.
+labels: [idea, needs-triage]
+body:
+# shared: start
+  - type: markdown
+    attributes:
+      value: |
+        Give one idea. Search the issues first. The owner decides which ideas the project takes. The format is in [ISSUES.md](https://github.com/beetlebugorg/ztk-image/blob/main/ISSUES.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: Who needs it, and what they do today in its place. Start with the problem, not with the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: surface
+    attributes:
+      label: The surface
+      description: The commands, the options, or the keys that you propose, with one example.
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: What it must not break
+      description: The rules of AGENTS.md that the idea touches, and how the idea keeps them.
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      description: Your guess.
+      options:
+        - A small change
+        - A new command
+        - A new module
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: What you tried, and why it does not solve the problem.
+# shared: end
